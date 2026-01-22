@@ -1,0 +1,77 @@
+<div class="profile-page">
+    <div class="profile-card">
+        <div class="profile-header">
+            <div class="profile-avatar">
+                <% if (admin.profileImage) { %>
+                    <img src="<%= admin.profileImage %>" alt="Profile">
+                    <% } else { %>
+                        <i class="fas fa-user-circle"></i>
+                        <% } %>
+            </div>
+            <h2>
+                <%= admin.name %>
+            </h2>
+            <p class="profile-role">Administrator</p>
+        </div>
+
+        <form action="/profile/update" method="POST" enctype="multipart/form-data" class="profile-form">
+            <div class="form-group">
+                <label for="name">
+                    <i class="fas fa-user"></i>
+                    Full Name
+                </label>
+                <input type="text" id="name" name="name" class="form-control" value="<%= admin.name %>" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">
+                    <i class="fas fa-envelope"></i>
+                    Email Address
+                </label>
+                <input type="email" id="email" name="email" class="form-control" value="<%= admin.email %>" required>
+            </div>
+
+            <div class="form-group">
+                <label for="profileImage">
+                    <i class="fas fa-image"></i>
+                    Profile Image
+                </label>
+                <input type="file" id="profileImage" name="profileImage" class="form-control" accept="image/*">
+                <small class="form-text">Accepted formats: JPG, PNG, GIF (Max 5MB)</small>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i>
+                    Update Profile
+                </button>
+                <a href="/profile/change-password" class="btn btn-outline">
+                    <i class="fas fa-key"></i>
+                    Change Password
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <div class="profile-info">
+        <div class="info-card">
+            <h3>Account Information</h3>
+            <div class="info-item">
+                <span class="info-label">Account Status:</span>
+                <span class="badge badge-success">Active</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Member Since:</span>
+                <span>
+                    <%= new Date(admin.createdAt).toLocaleDateString() %>
+                </span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Last Updated:</span>
+                <span>
+                    <%= new Date(admin.updatedAt).toLocaleDateString() %>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>

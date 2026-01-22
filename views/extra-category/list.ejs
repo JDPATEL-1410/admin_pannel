@@ -1,0 +1,90 @@
+<div class="list-page">
+    <div class="page-header">
+        <h2>
+            <i class="fas fa-layer-group"></i>
+            Extra Categories Management
+        </h2>
+        <a href="/extra-category/create" class="btn btn-primary">
+            <i class="fas fa-plus"></i>
+            Add Extra Category
+        </a>
+    </div>
+
+    <div class="table-card">
+        <% if (extraCategories.length> 0) { %>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Subcategory</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Created At</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% extraCategories.forEach(function(extraCategory, index) { %>
+                        <tr>
+                            <td>
+                                <%= index + 1 %>
+                            </td>
+                            <td><strong>
+                                    <%= extraCategory.name %>
+                                </strong></td>
+                            <td>
+                                <span class="badge badge-primary">
+                                    <%= extraCategory.categoryId ? extraCategory.categoryId.name : '-' %>
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge badge-info">
+                                    <%= extraCategory.subcategoryId ? extraCategory.subcategoryId.name : '-' %>
+                                </span>
+                            </td>
+                            <td>
+                                <%= extraCategory.description || '-' %>
+                            </td>
+                            <td>
+                                <span
+                                    class="badge badge-<%= extraCategory.status === 'Active' ? 'success' : 'secondary' %>">
+                                    <%= extraCategory.status %>
+                                </span>
+                            </td>
+                            <td>
+                                <%= new Date(extraCategory.createdAt).toLocaleDateString() %>
+                            </td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a href="/extra-category/edit/<%= extraCategory._id %>" class="btn btn-sm btn-info"
+                                        title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <form action="/extra-category/delete/<%= extraCategory._id %>" method="POST"
+                                        style="display: inline;"
+                                        onsubmit="return confirm('Are you sure you want to delete this extra category?');">
+                                        <button type="submit" class="btn btn-sm btn-danger" title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        <% }); %>
+                </tbody>
+            </table>
+            <% } else { %>
+                <div class="empty-state">
+                    <i class="fas fa-folder-open"></i>
+                    <h3>No Extra Categories Found</h3>
+                    <p>Start by creating your first extra category</p>
+                    <a href="/extra-category/create" class="btn btn-primary">
+                        <i class="fas fa-plus"></i>
+                        Create Extra Category
+                    </a>
+                </div>
+                <% } %>
+    </div>
+</div>

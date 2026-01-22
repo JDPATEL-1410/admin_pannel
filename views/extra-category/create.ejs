@@ -1,0 +1,118 @@
+<div class="form-page">
+    <div class="form-card">
+        <div class="form-header">
+            <h2>
+                <i class="fas fa-plus"></i>
+                Create New Extra Category
+            </h2>
+            <a href="/extra-category" class="btn btn-outline">
+                <i class="fas fa-arrow-left"></i>
+                Back to List
+            </a>
+        </div>
+
+        <form action="/extra-category/create" method="POST" class="form">
+            <div class="form-group">
+                <label for="categoryId">
+                    <i class="fas fa-folder"></i>
+                    Select Category *
+                </label>
+                <select id="categoryId" name="categoryId" class="form-control" required>
+                    <option value="">-- Select Category --</option>
+                    <% categories.forEach(function(category) { %>
+                        <option value="<%= category._id %>">
+                            <%= category.name %>
+                        </option>
+                        <% }); %>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="subcategoryId">
+                    <i class="fas fa-folder-tree"></i>
+                    Select Subcategory *
+                </label>
+                <select id="subcategoryId" name="subcategoryId" class="form-control" required disabled>
+                    <option value="">-- Select Category First --</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="name">
+                    <i class="fas fa-tag"></i>
+                    Extra Category Name *
+                </label>
+                <input type="text" id="name" name="name" class="form-control" placeholder="Enter extra category name"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="description">
+                    <i class="fas fa-align-left"></i>
+                    Description
+                </label>
+                <textarea id="description" name="description" class="form-control" rows="4"
+                    placeholder="Enter extra category description (optional)"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="status">
+                    <i class="fas fa-toggle-on"></i>
+                    Status *
+                </label>
+                <select id="status" name="status" class="form-control" required>
+                    <option value="Active" selected>Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i>
+                    Create Extra Category
+                </button>
+                <a href="/extra-category" class="btn btn-outline">
+                    <i class="fas fa-times"></i>
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Dynamic subcategory loading
+    document.getElementById('categoryId').addEventListener('change', async function () {
+        const categoryId = this.value;
+        const subcategorySelect = document.getElementById('subcategoryId');
+
+        if (!categoryId) {
+            subcategorySelect.innerHTML = '<option value="">-- Select Category First --</option>';
+            subcategorySelect.disabled = true;
+            return;
+        }
+
+        try {
+            const response = await fetch(`/extra-category/subcategories/${categoryId}`);
+            const data = await response.json();
+
+            if (data.success && data.subcategories.length > 0) {
+                subcategorySelect.innerHTML = '<option value="">-- Select Subcategory --</option>';
+                data.subcategories.forEach(sub => {
+                    const option = document.createElement('option');
+                    option.value = sub._id;
+                    option.textContent = sub.name;
+                    subcategorySelect.appendChild(option);
+                });
+                subcategorySelect.disabled = false;
+            } else {
+                subcategorySelect.innerHTML = '<option value="">-- No Subcategories Available --</option>';
+                subcategorySelect.disabled = true;
+            }
+        } catch (error) {
+            console.error('Error loading subcategories:', error);
+            subcategorySelect.innerHTML = '<option value="">-- Error Loading Subcategories --</option>';
+            subcategorySelect.disabled = true;
+        }
+    });
+</script>

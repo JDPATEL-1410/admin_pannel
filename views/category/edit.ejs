@@ -1,0 +1,56 @@
+<div class="form-page">
+    <div class="form-card">
+        <div class="form-header">
+            <h2>
+                <i class="fas fa-edit"></i>
+                Edit Category
+            </h2>
+            <a href="/category" class="btn btn-outline">
+                <i class="fas fa-arrow-left"></i>
+                Back to List
+            </a>
+        </div>
+
+        <form action="/category/edit/<%= category._id %>" method="POST" class="form">
+            <div class="form-group">
+                <label for="name">
+                    <i class="fas fa-tag"></i>
+                    Category Name *
+                </label>
+                <input type="text" id="name" name="name" class="form-control" value="<%= category.name %>" required
+                    autofocus>
+            </div>
+
+            <div class="form-group">
+                <label for="description">
+                    <i class="fas fa-align-left"></i>
+                    Description
+                </label>
+                <textarea id="description" name="description" class="form-control"
+                    rows="4"><%= category.description || '' %></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="status">
+                    <i class="fas fa-toggle-on"></i>
+                    Status *
+                </label>
+                <select id="status" name="status" class="form-control" required>
+                    <option value="Active" <%=category.status==='Active' ? 'selected' : '' %>>Active</option>
+                    <option value="Inactive" <%=category.status==='Inactive' ? 'selected' : '' %>>Inactive</option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i>
+                    Update Category
+                </button>
+                <a href="/category" class="btn btn-outline">
+                    <i class="fas fa-times"></i>
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>

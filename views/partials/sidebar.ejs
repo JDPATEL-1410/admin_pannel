@@ -1,0 +1,54 @@
+<div class="sidebar">
+    <div class="sidebar-header">
+        <div class="logo">
+            <i class="fas fa-shield-halved"></i>
+            <span>Admin Panel</span>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+        <a href="/dashboard" class="nav-item <%= currentPath === '/dashboard' ? 'active' : '' %>">
+            <i class="fas fa-home"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <div class="nav-section">
+            <div class="nav-section-title">Management</div>
+
+            <a href="/category" class="nav-item <%= currentPath.startsWith('/category') ? 'active' : '' %>">
+                <i class="fas fa-folder"></i>
+                <span>Categories</span>
+            </a>
+
+            <a href="/subcategory" class="nav-item <%= currentPath.startsWith('/subcategory') ? 'active' : '' %>">
+                <i class="fas fa-folder-tree"></i>
+                <span>Subcategories</span>
+            </a>
+
+            <a href="/extra-category" class="nav-item <%= currentPath.startsWith('/extra-category') ? 'active' : '' %>">
+                <i class="fas fa-layer-group"></i>
+                <span>Extra Categories</span>
+            </a>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-section-title">Account</div>
+
+            <a href="/profile" class="nav-item <%= currentPath === '/profile' ? 'active' : '' %>">
+                <i class="fas fa-user"></i>
+                <span>My Profile</span>
+            </a>
+
+            <a href="/profile/change-password"
+                class="nav-item <%= currentPath === '/profile/change-password' ? 'active' : '' %>">
+                <i class="fas fa-key"></i>
+                <span>Change Password</span>
+            </a>
+
+            <a href="/auth/logout" class="nav-item logout">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </nav>
+</div>
